@@ -1,12 +1,14 @@
 ;;; problem-1.el --- Argel Ramirez Reyes's First day.  -*- lexical-binding: t; -*-
 ;;
 ;;; Commentary:
-;; This file solves the 1st quiz of AoC 2026
+;; This file solves the 1st quiz of AoC 2026.
+;; GOAL: Given one list of things, find the 3 most frequent ones and the 3 least frequent ones.
+;; Approach: I'll do a hash-table with all the unique values as keys and their counts as numbers.
 ;; ARR 01-Dec-2026
 ;;
 ;;; Code:
 
-(defvar adv1-ids '(57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76))
+(defvar adv1-test-ids '(57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76))
 
 (defun add-count (key table)
   "Adds one to the value associated to KEY in hastable TABLE."
@@ -42,8 +44,8 @@
   (setq adv1-answer (seq-take adv1-sorted-ids 3))
   adv1-answer))
 
-;;; Check that we have the example correct
-(= (seq-reduce #'* (adv1-get-three-more-or-less-frequent adv1-ids "most") 1) 186276)
+;;; Check that we have the example correct by multiplying the top 3 and getting the example number.
+(= (seq-reduce #'* (adv1-get-three-more-or-less-frequent adv1-test-ids "most") 1) 186276)
 
 (defun aoc-read (file)
   "Read FILE and put each line into an element of sequence."
