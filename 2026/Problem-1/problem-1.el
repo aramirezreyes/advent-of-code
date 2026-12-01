@@ -17,6 +17,7 @@
 
 (defun hash-table-keys (hash-table)
   "Make a sequence out of the keys of HASH-TABLE."
+  "Taken from https://stackoverflow.com/a/17067204"
   (let ((keys ()))
     (maphash (lambda (k v) (push k keys)) hash-table)
     keys))
@@ -37,9 +38,9 @@
     (setq adv1-unique-ids (hash-table-keys adv1-id-counts))
     ;; Sort the keys
     (setq adv1-sorted-ids (sort adv1-unique-ids
-				(lambda (k1 k2)
-				  (funcall op (gethash k1 adv1-id-counts)
-				     (gethash k2 adv1-id-counts)))))
+				(lambda (val1 val2)
+				  (funcall op (gethash val1 adv1-id-counts)
+				     (gethash val2 adv1-id-counts)))))
   ;; Take the three
   (setq adv1-answer (seq-take adv1-sorted-ids 3))
   adv1-answer))
