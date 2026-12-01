@@ -42,6 +42,7 @@
   (setq adv1-answer (seq-take adv1-sorted-ids 3))
   adv1-answer))
 
+;;; Check that we have the example correct
 (= (seq-reduce #'* (adv1-get-three-more-or-less-frequent adv1-ids "most") 1) 186276)
 
 (defun aoc-read (file)
