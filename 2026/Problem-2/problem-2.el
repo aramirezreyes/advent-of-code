@@ -89,9 +89,7 @@
 ;; b -> 5
 ;; v -> 6
 ;; New solution if equal: 6 if not next - current mod 6
-(defvar adv2-letter-map #s(hash-table test equal data ("r" 1 "o" 2 "y" 3 "g" 4 "b" 5 "v" 6)))
 (defvar adv2-letter-map-c #s(hash-table data (?r 1 ?o 2 ?y 3 ?g 4 ?b 5 ?v 6)))
-(gethash "r" adv2-letter-map)
 
 (defun adv2-distance-c (current next)
   "Get the distance between CURRENT and NEXT."
@@ -113,21 +111,16 @@
       (setq current (elt waypoints-c count))
       (setq next (elt waypoints-c (+ count 1)))
       (setq distance (+ distance (adv2-distance-c current next)))
-      ;; (message "Count: %d, Current: %s, Next: %s, Adding: %d New distance: %d" count current next (adv2-distance-c current next) distance) 
+      ;; (message "Count: %d, Current: %s, Next: %s, Adding: %d New distance: %d" count current next (adv2-distance-c current next) distance)
       (setq count (1+ count)))
     distance))
-  
+
 ; Turn the program into numbers
 (setq adv2-prog1-c (mapcar (lambda (key) (gethash key adv2-letter-map-c)) adv2-test-robot-program-1))
 (assert (= (compute-path-length-c adv2-test-robot-program-1) adv2-test-answer-1))
 (assert (= (compute-path-length-c adv2-test-robot-program-2) adv2-test-answer-2))
 (assert (= (compute-path-length-c adv2-test-robot-program-3) adv2-test-answer-3))
 (assert (= (compute-path-length-c adv2-test-robot-program-4) adv2-test-answer-4))
-
-
-
-
-
 
 (provide 'problem-2)
 ;;; problem-2.el ends here
